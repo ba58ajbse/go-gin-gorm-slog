@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: ./api
+      target: dev
+    container_name: api-server
+    restart: always
+    ports:
+      - "8080:8080"
+    deploy:
+      mode: replicated
+      replicas: 1
+    environment:
+      DB_USER: user
+      DB_PASSWORD: password
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: sample
+      ENV: local
+    volumes:
+      - ./api:/app
+    depends_on:
+      - mysql
+      # mysql:
+      #   condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: sample
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - ./.infrastructures/mysql/data:/var/lib/mysql
+      - ./.infrastructures/mysql/initdb:/docker-entrypoint-initdb.d
+    restart: always
+    # healthcheck:
+    #   test: "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"
+    #   # interval: 1m30s
+    #   timeout: 20s
+    #   retries: 10
+    #   start_period: 5s
