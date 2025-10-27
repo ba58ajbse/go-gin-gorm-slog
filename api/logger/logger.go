@@ -64,27 +64,3 @@ func (p *prettyJSONWriter) Write(b []byte) (int, error) {
 	}
 	return len(b), nil
 }
-
-// InitFromEnv initializes slog using the LOG_LEVEL environment variable.
-// Supported values (case-insensitive): debug, info, warn, error. Defaults to info.
-// func InitFromEnv() {
-// 	lvl := os.Getenv("LOG_LEVEL")
-// 	l := slog.LevelInfo
-// 	switch strings.ToLower(lvl) {
-// 	case "debug":
-// 		l = slog.LevelDebug
-// 	case "info":
-// 		l = slog.LevelInfo
-// 	case "warn", "warning":
-// 		l = slog.LevelWarn
-// 	case "error":
-// 		l = slog.LevelError
-// 	case "":
-// 		// default to info
-// 		l = slog.LevelInfo
-// 	default:
-// 		// unknown value -> info
-// 		l = slog.LevelInfo
-// 	}
-// 	Init(l)
-// }
